@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   experimental: {
     cpus: 2,
     workerThreads: false,
+    agentUpgrade: "security",
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
