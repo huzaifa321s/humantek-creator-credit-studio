@@ -354,8 +354,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Parse credits from patterns like HT-150CR-XXXX or default to 80 CR
-    let grantedCredits = 80;
+    // Parse credits from patterns like HT-50CR-XXXX or default to 20 CR
+    let grantedCredits = 20;
     const match = cleanCode.match(/(\d+)\s*CR/i);
     if (match && match[1]) {
       const parsed = parseInt(match[1], 10);

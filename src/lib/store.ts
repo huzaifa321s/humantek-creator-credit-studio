@@ -15,9 +15,9 @@ if (!globalStore.__HUMANTEK_PROJECTS__) {
       projectCode: 'HT-9428-FORGE',
       packageId: 'creator-forge',
       packageName: 'Creator Forge',
-      packagePrice: 1500,
-      packageCredits: 660,
-      usedCredits: 580,
+      packagePrice: 300,
+      packageCredits: 150,
+      usedCredits: 98,
       remainingCredits: 0,
       status: 'in_production',
       paymentStatus: 'paid',
@@ -30,13 +30,13 @@ if (!globalStore.__HUMANTEK_PROJECTS__) {
       instructions: 'Looking for a cyberpunk neon text logo, 3 custom animated emotes (hype, cry, gg), and 3 channel overlays.',
       additions: ['Extra revision round'],
       selections: [
-        { id: 'logo', name: 'Logo', level: 1, quantity: 1, credits: 88 },
-        { id: 'illustration', name: 'Character Illustration Package', level: 1, quantity: 1, credits: 200 },
-        { id: 'static-screen', name: 'Stream Screen Package', level: 1, quantity: 1, credits: 88 },
-        { id: 'banner', name: 'Banner', level: 1, quantity: 1, credits: 72 },
-        { id: 'animated-emote', name: 'Animated Emotes Package', level: 0, quantity: 1, credits: 48 },
-        { id: 'alert', name: 'Custom Sound & Alert FX', level: 0, quantity: 1, credits: 44 },
-        { id: 'overlays', name: 'Overlays 3×', level: 0, quantity: 1, credits: 40 },
+        { id: 'logo', name: 'Logo', level: 1, quantity: 1, credits: 18 },
+        { id: 'illustration', name: 'Digital Illustration', level: 1, quantity: 1, credits: 22 },
+        { id: 'static-screen', name: 'Static Stream Screen', level: 0, quantity: 2, credits: 16 },
+        { id: 'banner', name: 'Banner', level: 0, quantity: 1, credits: 6 },
+        { id: 'animated-emote', name: 'Animated Emotes Package', level: 0, quantity: 2, credits: 20 },
+        { id: 'alert', name: 'Alert', level: 0, quantity: 2, credits: 6 },
+        { id: 'overlays', name: 'Overlays 3×', level: 0, quantity: 1, credits: 8 },
       ],
       uploadedFiles: [
         { id: 'u1', filename: 'cyberpunk-moodboard.png', size: 1420500, url: '#' },
@@ -52,8 +52,8 @@ if (!globalStore.__HUMANTEK_LEDGER__) {
       id: 'led-1',
       userEmail: 'kira@example.com',
       type: 'package_purchase',
-      creditsDelta: 660,
-      usdAmount: 1500,
+      creditsDelta: 150,
+      usdAmount: 300,
       referenceId: 'HT-9428-FORGE',
       description: 'Purchased Creator Forge Package',
       createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
@@ -62,7 +62,7 @@ if (!globalStore.__HUMANTEK_LEDGER__) {
       id: 'led-2',
       userEmail: 'kira@example.com',
       type: 'service_deduction',
-      creditsDelta: -580,
+      creditsDelta: -98,
       usdAmount: 0,
       referenceId: 'HT-9428-FORGE',
       description: 'Allocated credits for KiraOfficial launch assets',
@@ -125,9 +125,9 @@ if (!globalStore.__HUMANTEK_PROJECT_MESSAGES__) {
       orderCard: {
         projectCode: 'HT-9428-FORGE',
         packageName: 'Creator Forge',
-        credits: 660,
+        credits: 150,
         status: 'In Production',
-        price: 1500,
+        price: 300,
       },
       isRead: true,
     },
@@ -144,15 +144,15 @@ export function getProjects(): ProjectRecord[] {
   const demo = list.find((p) => p.id === 'proj-demo-1');
   if (demo && demo.selections.length <= 4) {
     demo.selections = [
-      { id: 'logo', name: 'Logo', level: 1, quantity: 1, credits: 88 },
-      { id: 'illustration', name: 'Character Illustration Package', level: 1, quantity: 1, credits: 200 },
-      { id: 'static-screen', name: 'Stream Screen Package', level: 1, quantity: 1, credits: 88 },
-      { id: 'banner', name: 'Banner', level: 1, quantity: 1, credits: 72 },
-      { id: 'animated-emote', name: 'Animated Emotes Package', level: 0, quantity: 1, credits: 48 },
-      { id: 'alert', name: 'Custom Sound & Alert FX', level: 0, quantity: 1, credits: 44 },
-      { id: 'overlays', name: 'Overlays 3×', level: 0, quantity: 1, credits: 40 },
+      { id: 'logo', name: 'Logo', level: 1, quantity: 1, credits: 18 },
+      { id: 'illustration', name: 'Digital Illustration', level: 1, quantity: 1, credits: 22 },
+      { id: 'static-screen', name: 'Static Stream Screen', level: 0, quantity: 2, credits: 16 },
+      { id: 'banner', name: 'Banner', level: 0, quantity: 1, credits: 6 },
+      { id: 'animated-emote', name: 'Animated Emotes Package', level: 0, quantity: 2, credits: 20 },
+      { id: 'alert', name: 'Alert', level: 0, quantity: 2, credits: 6 },
+      { id: 'overlays', name: 'Overlays 3×', level: 0, quantity: 1, credits: 8 },
     ];
-    demo.usedCredits = 580;
+    demo.usedCredits = 98;
     demo.remainingCredits = 0;
   }
   return list;

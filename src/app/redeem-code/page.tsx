@@ -60,7 +60,7 @@ import { cn, formatStudioDate } from '@/lib/utils';
 
 type PromoPageTab = 'redeem' | 'share';
 
-const QUICK_CREDIT_PRESETS = [10, 25, 50, 100];
+const QUICK_CREDIT_PRESETS = [5, 10, 25, 50];
 
 function RedeemCodeContent() {
   const searchParams = useSearchParams();
@@ -105,7 +105,7 @@ function RedeemCodeContent() {
 
   // ─── Tab 2: Share / Gift State ───────────────────────────────────────────
   const [recipientEmail, setRecipientEmail] = useState('');
-  const [creditsInput, setCreditsInput] = useState('25');
+  const [creditsInput, setCreditsInput] = useState('10');
   const [latestGeneratedGift, setLatestGeneratedGift] = useState<GiftPromoRecordItem | null>(null);
   const isGenerating = createGiftMutation.isPending;
 

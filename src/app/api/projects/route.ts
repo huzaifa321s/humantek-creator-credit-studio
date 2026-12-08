@@ -645,10 +645,10 @@ export async function POST(req: NextRequest) {
 
         const ADDITION_CREDITS_MAP: Record<string, number> = {
           ...ADDITIONS_PRICING,
-          '24-Hour Express Delivery': 20,
-          'Source Project Files (PSD/AI/AEP)': 15,
-          'Commercial Usage & Full Buyout Rights': 25,
-          'Extra Strategy & Consultation Call (30m)': 50,
+          '24-Hour Express Delivery': 10,
+          'Source Project Files (PSD/AI/AEP)': 3,
+          'Commercial Usage & Full Buyout Rights': 5,
+          'Extra Strategy & Consultation Call (30m)': 10,
         };
 
         const additionsToInsert = (parsed.data.additions || []).map((addName: string) => ({

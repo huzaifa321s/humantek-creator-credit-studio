@@ -16,7 +16,7 @@ export function CreditValue({
   size = 'sm',
   variant = 'default',
   showUsd = false,
-  usdRate = 2.5,
+  usdRate = 2,
   prefix,
   suffix = 'CR',
   className,

@@ -76,9 +76,9 @@ export async function POST(req: NextRequest) {
     } else if (packageId.trim() === 'topup-100') {
       resolvedPackage = {
         id: 'topup-100',
-        name: '$100 Top-Up (40 Credits)',
+        name: '$100 Top-Up (50 Credits)',
         price_usd: 100,
-        credits: 40,
+        credits: 50,
       };
     }
 
