@@ -107,7 +107,7 @@ export function ScopeGuideModal() {
                 Creative Services · Credit Rates &amp; Guide
               </DialogTitle>
               <DialogDescription className="text-2xs sm:text-xs text-muted-foreground mt-0.5 truncate">
-                All 39 studio services · <span className="font-semibold text-foreground/80">1 Credit = $2.50</span> base rate
+                All 39 studio services · <span className="font-semibold text-foreground/80">1 Credit = $2.00</span> base rate
               </DialogDescription>
             </div>
           </div>
@@ -351,7 +351,7 @@ export function ScopeGuideModal() {
                                     />
                                   </div>
                                   <span className="text-3xs text-muted-foreground/80 font-mono tabular-nums leading-none mt-0.5">
-                                    (${Math.round(price * 2.5)})
+                                    (${Math.round(price * 2)})
                                   </span>
                                 </div>
                               </div>
