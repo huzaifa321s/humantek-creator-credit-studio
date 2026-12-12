@@ -75,6 +75,7 @@ interface CartSidebarProps {
   onToggleAddition?: (extra: string) => void;
   onClearAll?: () => void;
   hasServiceError?: boolean;
+  packageSelectionDisabled?: boolean;
 }
 
 export function CartSidebar({
@@ -95,6 +96,7 @@ export function CartSidebar({
   onToggleAddition,
   onClearAll,
   hasServiceError = false,
+  packageSelectionDisabled = false,
 }: CartSidebarProps) {
   const effectiveTotal = totalAvailableCredits !== undefined ? totalAvailableCredits : pack.credits;
   const percentage = effectiveTotal > 0 ? Math.min(100, Math.round((usedCredits / effectiveTotal) * 100)) : 0;
@@ -511,6 +513,7 @@ export function CartSidebar({
                     type="button"
                     variant="default"
                     size="sm"
+                    disabled={packageSelectionDisabled}
                     className="mt-2 w-full text-xs gap-1.5 font-semibold h-8 sm:h-9 rounded-xl shadow-xs cursor-pointer"
                     onClick={() => onUpgradePackage(recommendedPack.id)}
                   >

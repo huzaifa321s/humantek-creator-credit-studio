@@ -390,6 +390,8 @@ async function compressImageForUpload(file: File): Promise<File> {
   });
 }
 
+const PACKAGE_SELECTION_DISABLED = true;
+
 export default function CreatorStudioPage() {
   // User store & TanStack Query synchronized server state
   const { user, isHydrated, addCredits, deductCredits, signOut } = useUserStore();
@@ -848,6 +850,7 @@ export default function CreatorStudioPage() {
   }, [activeCategory, selections, priceFilter]);
 
   const handleUpgradePackage = (packageId: string) => {
+    if (PACKAGE_SELECTION_DISABLED) return;
     setSelectedPackageId(packageId);
     setFundingSource(userBalance > 0 && applyWalletCredits ? 'hybrid' : 'package');
     toast.success('Selected package to expand your credit budget');
@@ -939,6 +942,7 @@ export default function CreatorStudioPage() {
   };
 
   const handleSelectPackage = (packageId: string) => {
+    if (PACKAGE_SELECTION_DISABLED) return;
     setStep1TabMode('packages');
     setSelectedPackageId(packageId);
     setFundingSource(userBalance > 0 && applyWalletCredits ? 'hybrid' : 'package');
@@ -946,6 +950,7 @@ export default function CreatorStudioPage() {
   };
 
   const handleSwitchStep1Tab = (mode: 'wallet' | 'packages') => {
+    if (PACKAGE_SELECTION_DISABLED && mode === 'packages') return;
     setStep1TabMode(mode);
     if (mode === 'wallet') {
       setFundingSource('wallet');
@@ -1834,9 +1839,11 @@ export default function CreatorStudioPage() {
 
                 {/* Radio Card 2: Buy More Credits */}
                 <Card
-                  onClick={() => handleSwitchStep1Tab('packages')}
+                  aria-disabled={PACKAGE_SELECTION_DISABLED}
+                  onClick={PACKAGE_SELECTION_DISABLED ? undefined : () => handleSwitchStep1Tab('packages')}
                   className={cn(
                     'p-5 rounded-2xl transition-colors transition-shadow duration-150 ease-out cursor-pointer select-none flex flex-col justify-between gap-3 shadow-2xs motion-reduce:transition-none',
+                    PACKAGE_SELECTION_DISABLED && 'cursor-not-allowed opacity-60',
                     !isWalletFunding
                       ? 'border-2 border-amber-400 bg-amber-400/[0.06] dark:bg-amber-950/25 shadow-md ring-2 ring-amber-400/20'
                       : 'border border-border/80 bg-card [@media(hover:hover)]:hover:border-border [@media(hover:hover)]:hover:shadow-xs'
@@ -1947,9 +1954,11 @@ export default function CreatorStudioPage() {
                   return (
                     <Card
                       key={pkg.id}
-                      onClick={() => handleSelectPackage(pkg.id)}
+                      aria-disabled={PACKAGE_SELECTION_DISABLED}
+                      onClick={PACKAGE_SELECTION_DISABLED ? undefined : () => handleSelectPackage(pkg.id)}
                       className={cn(
                         'relative flex flex-col justify-between rounded-2xl transition-colors transition-shadow duration-150 ease-out cursor-pointer select-none overflow-hidden shadow-2xs py-0 gap-0 motion-reduce:transition-none',
+                        PACKAGE_SELECTION_DISABLED && 'cursor-not-allowed opacity-60',
                         isSelected
                           ? 'border-2 border-amber-400 bg-amber-400/[0.06] dark:bg-amber-950/20 shadow-md ring-2 ring-amber-400/25'
                           : 'border border-border/80 bg-card [@media(hover:hover)]:hover:border-border [@media(hover:hover)]:hover:shadow-xs'
@@ -2015,6 +2024,7 @@ export default function CreatorStudioPage() {
                           type="button"
                           variant={isSelected ? 'default' : 'secondary'}
                           size="sm"
+                          disabled={PACKAGE_SELECTION_DISABLED}
                           onClick={(e) => {
                             e.stopPropagation();
                             handleSelectPackage(pkg.id);
@@ -2030,6 +2040,8 @@ export default function CreatorStudioPage() {
                             <>
                               <Check className="w-3.5 h-3.5 stroke-[2.5]" /> Selected
                             </>
+                          ) : PACKAGE_SELECTION_DISABLED ? (
+                            'Selection Unavailable'
                           ) : (
                             'Select Package'
                           )}
@@ -2187,6 +2199,7 @@ export default function CreatorStudioPage() {
                   type="button"
                   variant="default"
                   size="sm"
+                  disabled={PACKAGE_SELECTION_DISABLED}
                   onClick={() => handleUpgradePackage('creator-forge')}
                   className="shrink-0 text-xs font-semibold h-8 rounded-lg cursor-pointer"
                 >
@@ -2584,6 +2597,7 @@ export default function CreatorStudioPage() {
                 recommendedPack={recommendedPack}
                 onUpgradePackage={handleUpgradePackage}
                 onRemoveService={toggleService}
+                packageSelectionDisabled={PACKAGE_SELECTION_DISABLED}
                 isTierRestricted={isTierRestricted}
                 additions={additions}
                 onToggleAddition={toggleAddition}
@@ -2633,6 +2647,7 @@ export default function CreatorStudioPage() {
                   recommendedPack={recommendedPack}
                   onUpgradePackage={handleUpgradePackage}
                   onRemoveService={toggleService}
+                  packageSelectionDisabled={PACKAGE_SELECTION_DISABLED}
                   isTierRestricted={isTierRestricted}
                   additions={additions}
                   onToggleAddition={toggleAddition}
